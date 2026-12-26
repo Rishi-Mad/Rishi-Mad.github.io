@@ -27,11 +27,6 @@ export function Folder({ id }: { id: FolderId }) {
         <p>
           <strong>Built with</strong> {selected.built}
         </p>
-        {selected.link && (
-          <a href={selected.link} target="_blank" rel="noreferrer">
-            View {selected.title} on GitHub
-          </a>
-        )}
       </article>
     </div>
   )

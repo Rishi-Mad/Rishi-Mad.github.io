@@ -12,7 +12,7 @@ All facts live in `src/content.ts`. Usually that is the only file to change.
    - How was it verified? Directed tests, constrained random, assertions, coverage, formal?
    - What did synthesis or simulation say? Frequency, area, power, latency, coverage.
    - What bug took the longest to find? This is often the best line on the page.
-2. **Pick the folder.** `silicon` for RTL and architecture, `embedded` for boards and firmware, `software` for the rest.
+2. **Pick the folder.** `silicon` for RTL and architecture, `embedded` for boards and firmware.
    Put the strongest project first: the window opens on it.
 3. **Write it.** One sentence of summary, then two to four points. Start each point with a verb.
    Give a number only if you saw it in a report or Rishi told you, and say what it was measured on.

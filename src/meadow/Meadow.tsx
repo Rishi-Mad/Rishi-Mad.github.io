@@ -1,15 +1,25 @@
 import { useEffect, useRef } from 'react'
 import { bugs } from '../bugs'
 import { Butterfly, type Perch } from './butterfly'
-import { along, paintCloud, paintScene, type Sky } from './scene'
+import { paintGarden, SAND_SCALE, STONES } from './garden'
+import { along, paintCloud, paintScene, planScene, type Sky } from './scene'
 
 const FLYING = 6
 const REACH = 13 // how close a click has to be, in scene pixels
 const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]
 
-type Props = { sky: Sky; caught: string[]; onCatch: (id: string) => void }
+type Props = {
+  garden: boolean
+  sky: Sky
+  caught: string[]
+  onCatch: (id: string) => void
+  onChip: () => void
+}
 
-export function Meadow({ sky, caught, onCatch }: Props) {
+/** The wallpaper. The meadow scrolls down to the chip; the garden fits the screen. */
+export function Meadow({ garden, sky, caught, onCatch, onChip }: Props) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const sandRef = useRef<HTMLCanvasElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const flock = useRef<Butterfly[]>([])
   const live = useRef({ caught, onCatch })
@@ -19,6 +29,7 @@ export function Meadow({ sky, caught, onCatch }: Props) {
 
   useEffect(() => {
     const canvas = canvasRef.current!
+    const view = scroller.current!
     const ctx = canvas.getContext('2d')!
     const backdrop = document.createElement('canvas')
     const clouds = [1, 2, 3, 4].map((seed) => ({ image: paintCloud(sky, seed), x: seed * 137, height: 0.04 + ((seed * 29) % 60) / 200 }))
@@ -29,12 +40,22 @@ export function Meadow({ sky, caught, onCatch }: Props) {
 
     const resize = () => {
       scale = innerWidth < 700 ? 2 : Math.max(3, Math.round(innerHeight / 300))
-      for (const c of [canvas, backdrop]) {
-        c.width = Math.ceil(innerWidth / scale)
-        c.height = Math.ceil(innerHeight / scale)
-      }
-      scene = paintScene(backdrop.getContext('2d')!, canvas.width, canvas.height, sky)
       pulses = []
+      const [w, h] = [Math.ceil(innerWidth / scale), Math.ceil(innerHeight / scale)]
+      const plan = planScene(w, h)
+      for (const c of [canvas, backdrop]) {
+        c.width = w
+        c.height = garden ? h : plan.height
+      }
+      canvas.style.width = `${w * scale}px`
+      if (garden) {
+        paintGarden(sandRef.current!)
+        scene = { ground: h, nets: [], flowers: STONES.map((s) => ({ x: s.x * w, y: s.y * h - (s.r * SAND_SCALE) / scale })) }
+        return
+      }
+      scene = paintScene(backdrop.getContext('2d')!, w, plan, sky)
+      view.style.setProperty('--chip-top', `${plan.chip.y * scale}px`)
+      view.style.setProperty('--chip-size', `${plan.chip.size * scale}px`)
     }
 
     // Butterflies sit on flowers, icons and window title bars.
@@ -49,7 +70,7 @@ export function Meadow({ sky, caught, onCatch }: Props) {
         at: () => {
           const box = element.getBoundingClientRect()
           if (!box.width) return null // closed or minimized
-          return { x: (box.left + box.width * offset) / scale, y: box.top / scale + 1 }
+          return { x: (box.left + box.width * offset) / scale, y: (box.top + view.scrollTop) / scale + 1 }
         },
       }
     }
@@ -65,12 +86,13 @@ export function Meadow({ sky, caught, onCatch }: Props) {
     }
 
     const draw = (dt: number) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.drawImage(backdrop, 0, 0)
-      for (const cloud of clouds) {
+      for (const cloud of garden ? [] : clouds) {
         cloud.x = (cloud.x + dt * 1.5) % (canvas.width + 90)
         ctx.drawImage(cloud.image, Math.round(cloud.x - 90), Math.round(cloud.height * scene.ground))
       }
-      if (dt && pulses.length < canvas.width / 26) pulses.push({ net: Math.floor(Math.random() * scene.nets.length), distance: 0 })
+      if (dt && pulses.length < scene.nets.length / 4) pulses.push({ net: Math.floor(Math.random() * scene.nets.length), distance: 0 })
       pulses = pulses.filter((pulse) => {
         pulse.distance += dt * 55
         for (let tail = 0; tail < 9; tail++) {
@@ -88,8 +110,8 @@ export function Meadow({ sky, caught, onCatch }: Props) {
     }
 
     const grab = (event: PointerEvent) => {
-      const x = event.clientX / scale
-      const y = event.clientY / scale + 4
+      const x = event.offsetX / scale
+      const y = event.offsetY / scale + 4
       const hit = flock.current.find((b) => Math.hypot(b.x - x, b.y - y) < REACH)
       if (!hit) return
       flock.current = flock.current.filter((b) => b !== hit)
@@ -114,7 +136,29 @@ export function Meadow({ sky, caught, onCatch }: Props) {
       removeEventListener('resize', resize)
       canvas.removeEventListener('pointerdown', grab)
     }
-  }, [sky])
+  }, [garden, sky])
 
-  return <canvas ref={canvasRef} className="meadow" aria-hidden="true" />
+  return (
+    <>
+      {garden && <canvas ref={sandRef} className="sand" aria-hidden="true" />}
+      <div
+        ref={scroller}
+        className="scene"
+        // The icons and windows sit on the surface, so they slide away with it.
+        onScroll={({ currentTarget: view }) => view.parentElement!.style.setProperty('--scroll', `${view.scrollTop}px`)}
+      >
+        <canvas ref={canvasRef} aria-hidden="true" />
+        {!garden && (
+          <>
+            <button className="dig" onClick={() => scroller.current!.scrollTo({ top: scroller.current!.scrollHeight })}>
+              Follow the wires down
+            </button>
+            <button className="chip" onClick={onChip}>
+              <span>Open the silicon projects</span>
+            </button>
+          </>
+        )}
+      </div>
+    </>
+  )
 }
