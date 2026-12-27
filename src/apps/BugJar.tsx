@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { bugs, type Bug } from '../bugs'
 import { drawButterfly } from '../meadow/butterfly'
+import { cases } from './cases'
 
 function Specimen({ bug }: { bug: Bug }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -8,7 +9,7 @@ function Specimen({ bug }: { bug: Bug }) {
   return <canvas ref={ref} width={13} height={10} aria-hidden="true" />
 }
 
-export function BugJar({ caught }: { caught: string[] }) {
+export function BugJar({ caught, hunt }: { caught: string[]; hunt: (bug: string) => void }) {
   return (
     <div className="jar">
       <p>
@@ -30,6 +31,7 @@ export function BugJar({ caught }: { caught: string[] }) {
                 <h2>{bug.name}</h2>
                 <p>{bug.what}</p>
                 <p className="quiet">{bug.caughtBy}</p>
+                {cases.some((c) => c.id === bug.id) && <button onClick={() => hunt(bug.id)}>Find it in a waveform</button>}
               </div>
             </li>
           ) : (

@@ -154,7 +154,7 @@ export function Meadow({ garden, sky, caught, onCatch, onChip }: Props) {
               Follow the wires down
             </button>
             <button className="chip" onClick={onChip}>
-              <span>Open the silicon projects</span>
+              <span>Look inside the Pong chip</span>
             </button>
           </>
         )}

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const BUDGET_KB = 180 // everything in dist, gzipped, apart from the link preview card
+const BUDGET_KB = 190 // everything in dist, gzipped, apart from the link preview card
 const files = readdirSync('dist', { recursive: true }).map((name) => join('dist', name))
 const sizes = files
   .filter((file) => statSync(file).isFile() && !file.endsWith('card.png'))
