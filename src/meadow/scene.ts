@@ -1,12 +1,11 @@
 // Paints the wallpaper: a meadow growing on top of a chip, cut open so you can see the wiring.
 // Everything is drawn in "scene pixels". Meadow.tsx scales them up.
+import { paintDescent, planDescent } from './descent'
+import { disc, rect, type Ctx, type Net, type Point } from './pixels'
 
 export type Sky = 'day' | 'dusk' | 'night'
-type Point = { x: number; y: number }
-export type Net = Point[]
 export type Scene = { ground: number; nets: Net[]; flowers: Point[] }
 
-type Ctx = CanvasRenderingContext2D
 type Palette = {
   sky: string[]
   orb: string
@@ -55,18 +54,6 @@ function randomFrom(seed: number) {
   }
 }
 type Random = ReturnType<typeof randomFrom>
-
-const rect = (ctx: Ctx, color: string, x: number, y: number, w: number, h: number) => {
-  ctx.fillStyle = color
-  ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h))
-}
-
-function disc(ctx: Ctx, color: string, cx: number, cy: number, r: number) {
-  for (let y = -r; y <= r; y++) {
-    const half = Math.round(Math.sqrt(r * r - y * y))
-    rect(ctx, color, cx - half, cy + y, half * 2 + 1, 1)
-  }
-}
 
 function paintSky(ctx: Ctx, w: number, ground: number, sky: Sky, random: Random) {
   const { sky: bands, orb } = PALETTES[sky]
@@ -155,6 +142,7 @@ const METAL = {
   m1: { y: 64, h: 3, color: '#7a55c7', shine: '#b79af0' },
 }
 const GATE_Y = 72
+const SOIL = 16 // grass and roots between the surface and the metal
 
 function paintChip(ctx: Ctx, w: number, top: number, h: number, random: Random): Net[] {
   rect(ctx, '#171430', 0, top, w, h - top)
@@ -204,13 +192,20 @@ function paintChip(ctx: Ctx, w: number, top: number, h: number, random: Random):
   return nets
 }
 
-export function paintScene(ctx: Ctx, w: number, h: number, sky: Sky): Scene {
+/** Where things sit for a screen this size. The scene is taller than the screen: the rest is a scroll away. */
+export function planScene(w: number, screen: number) {
+  const ground = Math.round(screen * 0.66)
+  return { ground, ...planDescent(w, ground + SOIL + GATE_Y) }
+}
+
+export function paintScene(ctx: Ctx, w: number, plan: ReturnType<typeof planScene>, sky: Sky): Scene {
   const random = randomFrom(1947)
   const palette = PALETTES[sky]
-  const ground = Math.round(h * 0.66)
+  const { ground } = plan
   paintSky(ctx, w, ground, sky, random)
   paintHills(ctx, w, ground, palette.hills)
-  const nets = paintChip(ctx, w, ground + 16, h, random)
+  const nets = paintChip(ctx, w, ground + SOIL, plan.bumps, random)
+  nets.push(...paintDescent(ctx, w, plan, nets))
   const treeX = Math.round(w * (w < 200 ? 0.72 : 0.8))
   paintTree(ctx, treeX, surface(ground, treeX) + 2, palette.blossom, random)
   const flowers = paintGrass(ctx, w, ground, palette.grass, random)

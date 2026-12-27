@@ -25,6 +25,7 @@ export function About({ open }: { open: (id: AppId) => void }) {
         <button onClick={() => open('silicon')}>See the silicon projects</button>
         <button onClick={() => open('waves')}>Break a FIFO</button>
         <button onClick={() => open('contact')}>Contact me</button>
+        <a href="#quick">Just the facts</a>
       </nav>
     </div>
   )

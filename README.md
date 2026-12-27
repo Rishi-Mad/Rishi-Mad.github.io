@@ -1,6 +1,8 @@
 # rishi-mad.github.io
 
-My portfolio: a Linux-style desktop that sits on a meadow, which sits on a chip. The butterflies are RTL bugs. Click to catch them.
+My portfolio: a Linux-style desktop that sits on a meadow, which sits on a chip. The butterflies are RTL bugs. Click to catch them. Scroll down to follow the wires to the chip.
+
+Add `#garden` to the address for a second look, or `#quick` for one plain page.
 
 ```sh
 pnpm install

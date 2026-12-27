@@ -1,7 +1,7 @@
 // Every fact about Rishi that the site shows lives in this file.
 // The windows and the terminal both read from it, so edit it here once.
 
-export type FolderId = 'silicon' | 'embedded' | 'software'
+export type FolderId = 'silicon' | 'embedded'
 
 export type Project = {
   slug: string
@@ -11,7 +11,6 @@ export type Project = {
   built: string
   summary: string
   points: string[]
-  link?: string
 }
 
 export const person = {
@@ -20,14 +19,19 @@ export const person = {
   intro:
     'I study computer engineering at Purdue University. ASIC design and verification is the work I want to do, and embedded systems is where I want to go next.',
   facts: [
-    ['School', 'Purdue University, computer engineering'],
+    ['School', 'Purdue University, computer engineering, May 2028'],
     ['Focus', 'ASIC design and verification'],
     ['Next', 'Embedded systems'],
-    ['Research', 'System on Chip Extension Technologies (SoCET)'],
+    ['Now', 'Verification engineer, System on Chip Extension Technologies (SoCET)'],
     ['Team', 'Autonomous Motorsport Purdue'],
-    ['Before', 'Software engineering intern, Fisker IT, summer 2025'],
   ],
 }
+
+export const skills = [
+  ['Verification', 'UVM, SVA, constrained-random, functional coverage, reference models'],
+  ['Languages', 'SystemVerilog, VHDL, C, C++, Python, ARM and RISC-V assembly, Tcl, Bash'],
+  ['Tools', 'Questa, Synopsys Design Compiler, Verilator, Vivado, OpenLane, GTKWave, Git, Linux'],
+]
 
 export const contacts = [
   { label: 'Email', text: 'rishimadipalli@gmail.com', href: 'mailto:rishimadipalli@gmail.com' },
@@ -40,38 +44,101 @@ export const contacts = [
 ]
 
 export const folders: Record<FolderId, { title: string; about: string }> = {
-  silicon: { title: 'Silicon', about: 'Accelerators and processors.' },
+  silicon: { title: 'Silicon', about: 'ASIC design and verification.' },
   embedded: { title: 'Embedded', about: 'Boards, batteries and microcontrollers.' },
-  software: { title: 'Software', about: 'Programs that run on somebody else’s chip.' },
 }
 
 export const projects: Project[] = [
   {
-    slug: 'dijkstra-accelerator',
+    slug: 'cdc-fifo',
     folder: 'silicon',
-    title: 'Dijkstra accelerator',
-    status: 'SoCET research, since August 2025',
-    built: 'Custom digital hardware, assembly baseline',
-    summary:
-      'A hardware accelerator for Dijkstra’s shortest-path algorithm, built with Purdue’s System on Chip Extension Technologies group.',
+    title: 'Async FIFO verification',
+    status: 'SoCET, fall 2026',
+    built: 'SystemVerilog, UVM, SVA, Questa',
+    summary: 'A UVM testbench for a FIFO that passes data between two unrelated clocks.',
     points: [
-      'Leads the design of the accelerator, from algorithm to timing-aware architecture.',
-      'Wrote the algorithm in assembly first, so the hardware has a baseline to beat.',
-      'Compared runtime, energy and area across several configurations.',
-      'Documented the design method and verification results for the rest of the system.',
+      'Built separate write and read agents, a scoreboard and 6 assertions.',
+      'Ran 3 directed tests and 9 constrained-random runs, across 3 seeds and 3 clock ratios.',
+      'Checked 7,742 words with 0 mismatches and reached 100% functional coverage.',
+      'Covers one size so far: 16 entries of 4 bits. Reset during traffic is not tested yet.',
     ],
   },
   {
-    slug: 'riscv-simulator',
+    slug: 'vector-core',
     folder: 'silicon',
-    title: 'RISC-V CPU simulator',
-    status: 'In progress, private repo',
-    built: 'C, RISC-V assembly',
-    summary: 'A CPU simulator that models a five-stage pipeline: fetch, decode, execute, memory and writeback.',
+    title: 'Vector core verification',
+    status: 'SoCET, since August 2026',
+    built: 'SystemVerilog, UVM, C++, DPI-C',
+    summary: 'UVM environments for 2 units of a 16-lane BF16 vector core.',
     points: [
-      'Detects data and control hazards.',
-      'Accepts custom RISC-V instructions.',
-      'Steps through a program one instruction at a time and shows the registers.',
+      'Checked the hardware against a C++ model called from the testbench.',
+      'Reached 95.7% and 92.3% functional coverage on the two units.',
+      'Found 2 RTL bugs, one in stall handling and one in rounding.',
+    ],
+  },
+  {
+    slug: 'vga-pong',
+    folder: 'silicon',
+    title: 'VGA Pong chip',
+    status: 'Purdue STARS, January to May 2026',
+    built: 'SystemVerilog, Yosys, OpenLane 2, SkyWater 130 nm',
+    summary: 'Two-player Pong with no processor, taken from RTL to a finished layout.',
+    points: [
+      'Designed the game physics, collision detection and 640×480 video at 60 Hz with a teammate.',
+      'Played it live on an FPGA driving a monitor.',
+      'Fit 827 cells in a 160×100 µm tile at 40 MHz, with no setup or hold violations across 9 corners.',
+      'Finished with clean Magic DRC and LVS.',
+    ],
+  },
+  {
+    slug: 'systolic-array',
+    folder: 'silicon',
+    title: 'Systolic array',
+    status: 'Team project, February to April 2026',
+    built: 'SystemVerilog',
+    summary: 'An 8×8 grid of processing elements that multiplies matrices.',
+    points: [
+      'Wrote the controller and the SRAM buffers that feed all 64 processing elements.',
+      'Scheduled weight loading, input streaming and output capture to avoid SRAM bank conflicts.',
+      'Completes an 8×8 FP8 matrix multiplication in 38 cycles at 100 MHz.',
+    ],
+  },
+  {
+    slug: 'usb-peripheral',
+    folder: 'silicon',
+    title: 'USB full-speed peripheral',
+    status: 'Team project, October to December 2026',
+    built: 'SystemVerilog',
+    summary: 'A 12 Mb/s USB peripheral with a 32-bit AHB interface and a 64-byte FIFO, targeting 100 MHz.',
+    points: [
+      'Wrote the transmitter, which sends NRZI-encoded, bit-stuffed packets with a CRC.',
+      'Wrote self-checking tests for the transmitter, the FIFO and the full design.',
+    ],
+  },
+  {
+    slug: 'ddr3-controller',
+    folder: 'silicon',
+    title: 'DDR3 memory controller',
+    status: 'In progress',
+    built: 'SystemVerilog, AXI4',
+    summary: 'A controller that turns AXI4 reads and writes into commands for a Micron DDR3L memory.',
+    points: [
+      'Wrote the AXI4 front end, which splits bursts into one request per 8 bytes.',
+      'Rejects unsupported bursts with an error, so they never reach the memory.',
+      'Next: the command sequencer, refresh and timing, then a UVM testbench.',
+    ],
+  },
+  {
+    slug: 'dijkstra-accelerator',
+    folder: 'silicon',
+    title: 'Dijkstra accelerator',
+    status: 'SoCET research, August to December 2025',
+    built: 'RISC-V assembly, C, custom hardware',
+    summary: 'A hardware accelerator for Dijkstra’s shortest-path algorithm on a RISC-V chip.',
+    points: [
+      'Wrote the algorithm in RISC-V assembly first, so the hardware had a baseline to beat.',
+      'Cut the whole program from 2,884 to 2,465 cycles, 15% fewer.',
+      'Cut the instruction count from 921 to 858, 7% fewer.',
     ],
   },
   {
@@ -99,49 +166,6 @@ export const projects: Project[] = [
       'Built actuator fixtures that imitate cable fatigue.',
       'Made a spring-based retraction system that takes strain off the cable.',
     ],
-  },
-  {
-    slug: 'chess-engine',
-    folder: 'software',
-    title: 'Chess engine',
-    status: 'In progress',
-    built: 'C11',
-    summary: 'A chess engine built on 64-bit bitboards and tuned for speed.',
-    points: [
-      'Generates legal moves and checks them with perft counts.',
-      'Uses Zobrist hashing to recognize repeated positions.',
-      'Scores positions on piece placement, pawn structure and king safety.',
-    ],
-  },
-  {
-    slug: 'neo-alexandria',
-    folder: 'software',
-    title: 'Neo Alexandria',
-    status: 'In progress',
-    built: 'Python, TypeScript',
-    summary: 'A knowledge base that takes in documents and finds related ones.',
-    points: ['Combines vector and keyword search.', 'Explains why it recommends each document.'],
-    link: 'https://github.com/ram-tewari/neo-alexandria',
-  },
-  {
-    slug: 'fit-friend',
-    folder: 'software',
-    title: 'Fit Friend',
-    status: 'Finished',
-    built: 'Python, React, Flask, MediaPipe',
-    summary: 'Watches a workout video, scores the form and counts the reps.',
-    points: ['Tracks 33 body landmarks and computes joint angles.', 'Exports a report with the key frames.'],
-    link: 'https://github.com/Rishi-Mad/Fit-Friend',
-  },
-  {
-    slug: 'study-pal',
-    folder: 'software',
-    title: 'Study Pal',
-    status: 'Finished',
-    built: 'Python, Flask, React, TypeScript',
-    summary: 'Turns study material into summaries, flashcards and quizzes.',
-    points: ['Summarizes text with T5.', 'Answers questions about diagrams with BLIP.'],
-    link: 'https://github.com/Rishi-Mad/Study-Pal',
   },
 ]
 

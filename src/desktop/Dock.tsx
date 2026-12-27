@@ -16,6 +16,7 @@ function useClock() {
 }
 
 type Props = {
+  garden: boolean
   sky: Sky
   setSky: (sky: Sky) => void
   caught: number
@@ -25,7 +26,7 @@ type Props = {
 }
 
 /** Square tiles down the right edge, after Window Maker's dock. Minimized windows join the end. */
-export function Dock({ sky, setSky, caught, minimized, open, toggleMenu }: Props) {
+export function Dock({ garden, sky, setSky, caught, minimized, open, toggleMenu }: Props) {
   const now = useClock()
   return (
     <aside className="dock" aria-label="Dock">
@@ -37,7 +38,7 @@ export function Dock({ sky, setSky, caught, minimized, open, toggleMenu }: Props
         <time>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}</time>
         {now.toLocaleDateString([], { month: 'short', day: 'numeric' })}
       </div>
-      <button onClick={() => setSky(NEXT_SKY[sky])} aria-label={`Sky: ${sky}. Change to ${NEXT_SKY[sky]}`}>
+      <button className="sky" onClick={() => setSky(NEXT_SKY[sky])} aria-label={`Sky: ${sky}. Change to ${NEXT_SKY[sky]}`}>
         <span className={`orb ${sky}`} />
         {sky}
       </button>
@@ -49,6 +50,14 @@ export function Dock({ sky, setSky, caught, minimized, open, toggleMenu }: Props
         </span>
         {caught}/{bugs.length} bugs
       </button>
+      <a href={garden ? '#meadow' : '#garden'} aria-label={`Switch to the ${garden ? 'meadow' : 'garden'} look`}>
+        <span className="swatch" />
+        {garden ? 'Meadow' : 'Garden'}
+      </a>
+      <a href="#quick">
+        <span className="page" />
+        Facts
+      </a>
       {minimized.map(({ id }) => (
         <button key={id} onClick={() => open(id)} aria-label={`Restore ${apps[id].title}`}>
           <img src={apps[id].icon} alt="" />

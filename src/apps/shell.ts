@@ -1,5 +1,5 @@
 // A tiny read-only shell. Files are generated from content.ts, so nothing is written twice.
-import { contacts, folders, person, projects } from '../content.ts'
+import { contacts, folders, person, projects, skills } from '../content.ts'
 
 type Dir = { [name: string]: string | Dir }
 
@@ -7,6 +7,7 @@ const lines = (rows: string[][]) => rows.map(([k, v]) => `${k.padEnd(10)}${v}`).
 
 const home: Dir = {
   'about.txt': `${person.name}\n${person.intro}\n\n${lines(person.facts)}`,
+  'skills.txt': skills.map(([k, v]) => `${k.padEnd(14)}${v}`).join('\n'),
   'contact.txt': lines(contacts.map((c) => [c.label, c.text])),
   ...Object.fromEntries(
     Object.keys(folders).map((folder) => [
@@ -16,7 +17,7 @@ const home: Dir = {
           .filter((p) => p.folder === folder)
           .map((p) => [
             `${p.slug}.txt`,
-            [p.title, p.status, p.built, '', p.summary, ...p.points.map((x) => `  * ${x}`), ...(p.link ? ['', p.link] : [])].join('\n'),
+            [p.title, p.status, p.built, '', p.summary, ...p.points.map((x) => `  * ${x}`)].join('\n'),
           ]),
       ),
     ]),

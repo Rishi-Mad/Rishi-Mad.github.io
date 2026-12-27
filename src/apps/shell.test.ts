@@ -25,7 +25,7 @@ test('open only launches real apps', () => {
 
 test('tab completes a unique match, including inside a folder', () => {
   assert.equal(complete('cd sil', '', apps), 'cd silicon/')
-  assert.equal(complete('cat silicon/ris', '', apps), 'cat silicon/riscv-simulator.txt')
+  assert.equal(complete('cat silicon/dij', '', apps), 'cat silicon/dijkstra-accelerator.txt')
   assert.equal(complete('cat ', '', apps), 'cat ')
   assert.equal(complete('open wa', '', apps), 'open waves')
 })

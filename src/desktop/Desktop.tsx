@@ -45,14 +45,17 @@ const start = (): Win<AppId>[] => {
   return reduce([], { type: 'open', id, rect: placeFor(id, 0) })
 }
 
-export function Desktop() {
+export function Desktop({ garden }: { garden: boolean }) {
   const [wins, dispatch] = useReducer(reduce as (w: Win<AppId>[], a: Action<AppId>) => Win<AppId>[], undefined, start)
   const [sky, setSky] = useState(skyNow)
   const [caught, setCaught] = useState(savedBugs)
   const [toast, setToast] = useState('')
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
 
-  const open = (id: AppId) => dispatch({ type: 'open', id, rect: placeFor(id, wins.length) })
+  const open = (id: AppId) => {
+    document.querySelector('.scene')?.scrollTo({ top: 0 }) // windows live on the surface
+    dispatch({ type: 'open', id, rect: placeFor(id, wins.length) })
+  }
   const closeMenu = useCallback(() => setMenu(null), [])
   const openMenu = (x: number, y: number) =>
     setMenu({ x: Math.max(4, Math.min(x, innerWidth - MENU.w - 4)), y: Math.max(4, Math.min(y, innerHeight - MENU.h - 4)) })
@@ -80,13 +83,14 @@ export function Desktop() {
 
   return (
     <main
+      className={garden ? 'garden' : undefined}
       onContextMenu={(event) => {
         if ((event.target as Element).closest('.window')) return
         event.preventDefault()
         openMenu(event.clientX, event.clientY)
       }}
     >
-      <Meadow sky={sky} caught={caught} onCatch={catchBug} />
+      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('silicon')} />
       <nav className="icons" aria-label="Desktop">
         {appIds.map((id) => (
           <button key={id} onClick={() => open(id)}>
@@ -108,6 +112,7 @@ export function Desktop() {
         )
       })}
       <Dock
+        garden={garden}
         sky={sky}
         setSky={setSky}
         caught={caught.length}
