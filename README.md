@@ -1,10 +1,8 @@
 # rishi-mad.github.io
 
-My portfolio: a Linux-style desktop that sits on a meadow, which sits on a chip. The butterflies are RTL bugs. Click to catch them. Scroll down to follow the wires to the chip.
+My portfolio: a calm desktop to start, with more to explore. `#meadow` is a pixel meadow that grows on top of a chip. The butterflies are RTL bugs, so click to catch them, then scroll down to follow the wires. `#garden` is a quiet sand garden, and `#quick` is one plain page.
 
-`#pong` runs my Pong RTL in the browser, `#layout` shows pictures of its wiring and `#hunt` is a waveform debugging game.
-
-Add `#garden` to the address for a second look, or `#quick` for one plain page.
+`#layout` shows pictures of my Pong chip's wiring and `#hunt` is a waveform debugging game.
 
 ```sh
 pnpm install
@@ -21,5 +19,7 @@ Pushing to `main` runs the checks and deploys. To change what the site says abou
 | `/add-project` | Turns a repo or a few answers into a project entry |
 | `/draw-icon` | Draws a new 32x32 icon in the same style |
 | `/trim` | Reviews the changes with fresh eyes and cuts what isn't needed |
+
+Mountain photos by [Tobias Rademacher](https://unsplash.com/photos/XAS9FjPve_g) ([and again](https://unsplash.com/photos/FjOULaLLHUQ)) and [Irina Marie](https://unsplash.com/photos/5iufoDNqjx4) on Unsplash.
 
 Fonts are [Departure Mono](https://departuremono.com) and [DejaVu Sans](https://dejavu-fonts.github.io). Their licenses are in `src/fonts`.

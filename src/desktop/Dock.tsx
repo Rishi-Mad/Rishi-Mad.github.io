@@ -4,6 +4,13 @@ import { bugs } from '../bugs'
 import type { Sky } from '../meadow/scene'
 import type { Win } from './windows'
 
+export type Look = 'home' | 'meadow' | 'garden'
+
+const LOOKS: [Look, string][] = [
+  ['home', 'Home'],
+  ['meadow', 'Meadow'],
+  ['garden', 'Garden'],
+]
 const NEXT_SKY: Record<Sky, Sky> = { day: 'dusk', dusk: 'night', night: 'day' }
 
 function useClock() {
@@ -16,7 +23,7 @@ function useClock() {
 }
 
 type Props = {
-  garden: boolean
+  look: Look
   sky: Sky
   setSky: (sky: Sky) => void
   caught: number
@@ -26,7 +33,7 @@ type Props = {
 }
 
 /** Square tiles down the right edge, after Window Maker's dock. Minimized windows join the end. */
-export function Dock({ garden, sky, setSky, caught, minimized, open, toggleMenu }: Props) {
+export function Dock({ look, sky, setSky, caught, minimized, open, toggleMenu }: Props) {
   const now = useClock()
   return (
     <aside className="dock" aria-label="Dock">
@@ -42,7 +49,7 @@ export function Dock({ garden, sky, setSky, caught, minimized, open, toggleMenu 
         <span className={`orb ${sky}`} />
         {sky}
       </button>
-      <button onClick={() => open('bugs')} aria-label={`${caught} of ${bugs.length} bugs caught. Open the bug jar`}>
+      <button className="caught" onClick={() => open('bugs')} aria-label={`${caught} of ${bugs.length} bugs caught. Open the bug jar`}>
         <span className="meter">
           {bugs.map((bug, i) => (
             <i key={bug.id} className={i < caught ? 'on' : ''} />
@@ -50,10 +57,12 @@ export function Dock({ garden, sky, setSky, caught, minimized, open, toggleMenu 
         </span>
         {caught}/{bugs.length} bugs
       </button>
-      <a href={garden ? '#meadow' : '#garden'} aria-label={`Switch to the ${garden ? 'meadow' : 'garden'} look`}>
-        <span className="swatch" />
-        {garden ? 'Meadow' : 'Garden'}
-      </a>
+      {LOOKS.filter(([id]) => id !== look).map(([id, name]) => (
+        <a key={id} href={`#${id}`}>
+          <span className={`swatch ${id}`} />
+          {name}
+        </a>
+      ))}
       <a href="#quick">
         <span className="page" />
         Facts

@@ -23,7 +23,6 @@ export const person = {
     ['Focus', 'ASIC design and verification'],
     ['Next', 'Embedded systems'],
     ['Now', 'Verification engineer, System on Chip Extension Technologies (SoCET)'],
-    ['Team', 'Autonomous Motorsport Purdue'],
     [
       'Courses',
       'Computer Design & Prototyping, ASIC Design Lab, Digital System Design, Operating Systems Engineering, Microprocessor Systems & Interfacing, Data Structures & Algorithms, Advanced C Programming',
@@ -42,8 +41,8 @@ export const contacts = [
   { label: 'GitHub', text: 'github.com/Rishi-Mad', href: 'https://github.com/Rishi-Mad' },
   {
     label: 'LinkedIn',
-    text: 'linkedin.com/in/rishi-madipalli-123a89289',
-    href: 'https://www.linkedin.com/in/rishi-madipalli-123a89289/',
+    text: 'linkedin.com/in/rishi-mad',
+    href: 'https://www.linkedin.com/in/rishi-mad/',
   },
 ]
 
@@ -53,19 +52,6 @@ export const folders: Record<FolderId, { title: string; about: string }> = {
 }
 
 export const projects: Project[] = [
-  {
-    slug: 'cdc-fifo',
-    folder: 'silicon',
-    title: 'Async FIFO verification',
-    status: 'SoCET, since August 2026',
-    built: 'SystemVerilog, UVM, SVA, Questa',
-    summary: 'A UVM testbench for a FIFO that passes data between two unrelated clocks.',
-    points: [
-      'Verified an async CDC FIFO with dual UVM agents and 6 SVAs.',
-      'Checked 7,742 words with 0 mismatches and reached 100% functional coverage.',
-      'Ran 3 directed and 9 constrained-random runs, across 3 seeds and 3 clock ratios.',
-    ],
-  },
   {
     slug: 'vector-core',
     folder: 'silicon',
@@ -77,6 +63,19 @@ export const projects: Project[] = [
       'Checked the hardware against a C++/DPI-C model.',
       'Reached 95.7% and 92.3% functional coverage on the two units.',
       'Exposed 2 RTL bugs, in stall handling and rounding.',
+    ],
+  },
+  {
+    slug: 'cdc-fifo',
+    folder: 'silicon',
+    title: 'Async FIFO verification',
+    status: 'SoCET, since August 2026',
+    built: 'SystemVerilog, UVM, SVA, Questa',
+    summary: 'A UVM testbench for a FIFO that passes data between two unrelated clocks.',
+    points: [
+      'Verified an async CDC FIFO with dual UVM agents and 6 SVAs.',
+      'Checked 7,742 words with 0 mismatches and reached 100% functional coverage.',
+      'Ran 3 directed and 9 constrained-random runs, across 3 seeds and 3 clock ratios.',
     ],
   },
   {

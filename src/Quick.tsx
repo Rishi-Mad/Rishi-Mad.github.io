@@ -13,7 +13,7 @@ export function Quick() {
               {label}
             </a>
           ))}
-          <a href="#meadow">See the desktop version</a>
+          <a href="#home">See the desktop version</a>
         </nav>
       </header>
       <dl>

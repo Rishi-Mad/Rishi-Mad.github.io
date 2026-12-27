@@ -13,11 +13,11 @@ React is the only runtime dependency.
 - `src/content.ts` holds every fact about Rishi. Nothing about him is written anywhere else.
 - `src/bugs.ts` lists the butterflies. Each one is an RTL bug.
 - `src/apps/registry.tsx` is the one list of apps. Icons, menu, terminal and `#links` read from it.
-- `src/App.tsx` picks the view from the address: the meadow, `#garden` or `#quick`. Their styles are in `src/looks.css`.
-- `src/chip/` is the Pong chip. `pong.wasm` is its RTL, compiled. It is generated, so never edit it by hand.
+- `src/App.tsx` picks the view from the address: the calm home page, `#meadow`, `#garden` or `#quick`. Their styles are in `src/looks.css`.
 - `src/layout/` holds one picture per metal layer of the Pong chip.
 - `src/apps/cases.ts` holds the broken waveforms. Its test checks each one against its rule.
-- `src/desktop/` is the window manager. `src/meadow/` is the wallpaper and the butterflies.
+- `src/desktop/` is the window manager and the home page. Its photos are in `src/photos/`, one per visit in turn.
+- `src/meadow/` is the wallpaper and the butterflies.
 - `src/icons/` holds 32x32 PNGs, shown at 2x.
 
 ## Rules

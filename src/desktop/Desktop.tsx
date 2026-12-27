@@ -3,11 +3,12 @@ import { appIds, apps, isApp, type AppId } from '../apps/registry'
 import { bugs } from '../bugs'
 import { Meadow } from '../meadow/Meadow'
 import type { Sky } from '../meadow/scene'
-import { Dock, Menu } from './Dock'
+import { Dock, Menu, type Look } from './Dock'
+import { Home } from './Home'
 import { Window } from './Window'
 import { focused, reduce, type Action, type Win } from './windows'
 
-const MENU = { w: 190, h: 450 }
+const MENU = { w: 190, h: 410 }
 
 /** The sky matches the visitor's clock until they change it. */
 function skyNow(): Sky {
@@ -39,14 +40,16 @@ function placeFor(id: AppId, index: number) {
   }
 }
 
-const start = (): Win<AppId>[] => {
+/** The home page starts empty, unless the address names an app. */
+const start = (look: Look): Win<AppId>[] => {
   const asked = location.hash.slice(1)
+  if (look === 'home' && !isApp(asked)) return []
   const id = isApp(asked) ? asked : 'about'
   return reduce([], { type: 'open', id, rect: placeFor(id, 0) })
 }
 
-export function Desktop({ garden }: { garden: boolean }) {
-  const [wins, dispatch] = useReducer(reduce as (w: Win<AppId>[], a: Action<AppId>) => Win<AppId>[], undefined, start)
+export function Desktop({ look }: { look: Look }) {
+  const [wins, dispatch] = useReducer(reduce as (w: Win<AppId>[], a: Action<AppId>) => Win<AppId>[], look, start)
   const [sky, setSky] = useState(skyNow)
   const [caught, setCaught] = useState(savedBugs)
   const [prey, setPrey] = useState('handshake')
@@ -88,14 +91,18 @@ export function Desktop({ garden }: { garden: boolean }) {
 
   return (
     <main
-      className={garden ? 'garden' : undefined}
+      className={look === 'meadow' ? undefined : `soft ${look}`}
       onContextMenu={(event) => {
         if ((event.target as Element).closest('.window')) return
         event.preventDefault()
         openMenu(event.clientX, event.clientY)
       }}
     >
-      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('layout')} />
+      {look === 'home' ? (
+        <Home />
+      ) : (
+        <Meadow garden={look === 'garden'} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('layout')} />
+      )}
       <nav className="icons" aria-label="Desktop">
         {appIds.map((id) => (
           <button key={id} onClick={() => open(id)}>
@@ -117,7 +124,7 @@ export function Desktop({ garden }: { garden: boolean }) {
         )
       })}
       <Dock
-        garden={garden}
+        look={look}
         sky={sky}
         setSky={setSky}
         caught={caught.length}
