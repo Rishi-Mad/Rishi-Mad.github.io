@@ -7,7 +7,7 @@ import { Dock, Menu } from './Dock'
 import { Window } from './Window'
 import { focused, reduce, type Action, type Win } from './windows'
 
-const MENU = { w: 190, h: 330 }
+const MENU = { w: 190, h: 450 }
 
 /** The sky matches the visitor's clock until they change it. */
 function skyNow(): Sky {
@@ -49,12 +49,17 @@ export function Desktop({ garden }: { garden: boolean }) {
   const [wins, dispatch] = useReducer(reduce as (w: Win<AppId>[], a: Action<AppId>) => Win<AppId>[], undefined, start)
   const [sky, setSky] = useState(skyNow)
   const [caught, setCaught] = useState(savedBugs)
+  const [prey, setPrey] = useState('handshake')
   const [toast, setToast] = useState('')
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
 
   const open = (id: AppId) => {
     document.querySelector('.scene')?.scrollTo({ top: 0 }) // windows live on the surface
     dispatch({ type: 'open', id, rect: placeFor(id, wins.length) })
+  }
+  const hunt = (bug: string) => {
+    setPrey(bug)
+    open('hunt')
   }
   const closeMenu = useCallback(() => setMenu(null), [])
   const openMenu = (x: number, y: number) =>
@@ -90,7 +95,7 @@ export function Desktop({ garden }: { garden: boolean }) {
         openMenu(event.clientX, event.clientY)
       }}
     >
-      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('silicon')} />
+      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('layout')} />
       <nav className="icons" aria-label="Desktop">
         {appIds.map((id) => (
           <button key={id} onClick={() => open(id)}>
@@ -106,7 +111,7 @@ export function Desktop({ garden }: { garden: boolean }) {
         return (
           <div key={id} className="layer" style={{ zIndex: depth + 1 }} hidden={wins[depth].minimized}>
             <Window win={wins[depth]} title={apps[id].title} active={id === active} dispatch={dispatch}>
-              {apps[id].render({ open, caught })}
+              {apps[id].render({ open, caught, prey, hunt })}
             </Window>
           </div>
         )

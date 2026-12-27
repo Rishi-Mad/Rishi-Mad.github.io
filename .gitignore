@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Chip design files stay in their own private repos. This site only shows pictures of them.
+*.gds
+*.gds.gz
+*.oas
+*.lef
+*.def
+*.lib
+*.spef
+*.spice
+*.mag
+*.sdf
