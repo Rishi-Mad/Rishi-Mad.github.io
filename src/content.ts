@@ -22,15 +22,19 @@ export const person = {
     ['School', 'Purdue University, computer engineering, May 2028'],
     ['Focus', 'ASIC design and verification'],
     ['Next', 'Embedded systems'],
-    ['Now', 'Verification engineer, System on Chip Extensions Technologies (SoCET)'],
+    ['Now', 'Verification engineer, System on Chip Extension Technologies (SoCET)'],
     ['Team', 'Autonomous Motorsport Purdue'],
+    [
+      'Courses',
+      'Computer Design & Prototyping, ASIC Design Lab, Digital System Design, Operating Systems Engineering, Microprocessor Systems & Interfacing, Data Structures & Algorithms, Advanced C Programming',
+    ],
   ],
 }
 
 export const skills = [
   ['Verification', 'UVM, SVA, constrained-random, functional coverage, reference models'],
   ['Languages', 'SystemVerilog, VHDL, C, C++, Python, ARM and RISC-V assembly, Tcl, Bash'],
-  ['Tools', 'Questa, Synopsys Design Compiler, Verilator, Vivado, OpenLane, GTKWave, Git, Linux'],
+  ['Tools', 'Questa/ModelSim, Synopsys Design Compiler, Verilator, Vivado, OpenLane, GTKWave, Git, Linux'],
 ]
 
 export const contacts = [
@@ -95,11 +99,13 @@ export const projects: Project[] = [
     title: 'Systolic array',
     status: 'February to April 2026',
     built: 'SystemVerilog',
-    summary: 'The control and data-movement subsystem for a 64-PE (8×8) systolic array.',
+    summary: 'The control and data-movement subsystem for a 64-PE (8×8) systolic array with custom FP8 MAC units.',
     points: [
       'Coordinated 64-bit AHB subordinate requests against pipelined SRAM buffers, so the array never stalls.',
       'Scheduled input streaming, weight loading, array execution and output capture to avoid pipeline bubbles and SRAM bank conflicts.',
-      'Completes an 8×8 FP8 matrix multiplication in 38 cycles at 100 MHz.',
+      'Supports ReLU, Leaky ReLU, Binary and Identity activations.',
+      'Completes an 8×8 FP8 matrix multiplication in 38 cycles at 100 MHz and sustains 128+ consecutive inputs.',
+      'Tested NaN, infinity and AHB error cases in Questa.',
     ],
   },
   {
