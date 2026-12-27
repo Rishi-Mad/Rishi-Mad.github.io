@@ -28,7 +28,7 @@ type AppContext = { open: (id: AppId) => void; caught: string[]; prey: string; h
 type App = { title: string; icon: string; w: number; h: number; render: (ctx: AppContext) => ReactNode }
 
 export const apps: Record<AppId, App> = {
-  about: { title: 'About Rishi', icon: pc, w: 640, h: 500, render: ({ open }) => <About open={open} /> },
+  about: { title: 'About Rishi', icon: pc, w: 640, h: 620, render: ({ open }) => <About open={open} /> },
   silicon: { title: folders.silicon.title, icon: silicon, w: 760, h: 470, render: () => <Folder id="silicon" /> },
   embedded: { title: folders.embedded.title, icon: embedded, w: 700, h: 420, render: () => <Folder id="embedded" /> },
   pong: { title: 'Pong chip', icon: pong, w: 560, h: 720, render: () => <Pong /> },

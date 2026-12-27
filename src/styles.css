@@ -89,17 +89,17 @@ a {
 
 .icons {
   position: absolute;
-  inset: 12px auto 12px 12px;
+  inset: 12px auto 34% 12px; /* the wiring starts 66% of the way down */
   display: flex;
   flex-flow: column wrap;
   align-content: flex-start;
-  gap: 6px;
+  gap: 2px 6px;
   pointer-events: none;
 }
 
 .icons button {
   width: 100px;
-  padding: 6px 0;
+  padding: 5px 0;
   border: 0;
   background: none;
   pointer-events: auto;
