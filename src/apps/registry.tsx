@@ -4,6 +4,7 @@ import { folders } from '../content'
 import embedded from '../icons/embedded.png'
 import jar from '../icons/bugs.png'
 import hunt from '../icons/hunt.png'
+import layout from '../icons/layout.png'
 import mail from '../icons/mail.png'
 import pc from '../icons/pc.png'
 import pong from '../icons/pong.png'
@@ -14,12 +15,13 @@ import { About } from './About'
 import { BugJar } from './BugJar'
 import { Folder } from './Folder'
 import { Hunt } from './Hunt'
+import { Layout } from './Layout'
 import { Mail } from './Mail'
 import { Pong } from './Pong'
 import { Terminal } from './Terminal'
 import { Waves } from './Waves'
 
-export type AppId = 'about' | 'silicon' | 'embedded' | 'pong' | 'hunt' | 'waves' | 'terminal' | 'bugs' | 'contact'
+export type AppId = 'about' | 'silicon' | 'embedded' | 'pong' | 'layout' | 'hunt' | 'waves' | 'terminal' | 'bugs' | 'contact'
 
 type AppContext = { open: (id: AppId) => void; caught: string[]; prey: string; hunt: (bug: string) => void }
 
@@ -30,6 +32,7 @@ export const apps: Record<AppId, App> = {
   silicon: { title: folders.silicon.title, icon: silicon, w: 760, h: 470, render: () => <Folder id="silicon" /> },
   embedded: { title: folders.embedded.title, icon: embedded, w: 700, h: 420, render: () => <Folder id="embedded" /> },
   pong: { title: 'Pong chip', icon: pong, w: 560, h: 720, render: () => <Pong /> },
+  layout: { title: 'Chip layout', icon: layout, w: 760, h: 700, render: () => <Layout /> },
   hunt: { title: 'Bug hunt', icon: hunt, w: 620, h: 600, render: ({ prey }) => <Hunt key={prey} first={prey} /> },
   waves: { title: 'Waves', icon: waves, w: 760, h: 476, render: () => <Waves /> },
   terminal: { title: 'Terminal', icon: terminal, w: 620, h: 400, render: ({ open }) => <Terminal open={open} /> },

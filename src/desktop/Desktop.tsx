@@ -7,7 +7,7 @@ import { Dock, Menu } from './Dock'
 import { Window } from './Window'
 import { focused, reduce, type Action, type Win } from './windows'
 
-const MENU = { w: 190, h: 410 }
+const MENU = { w: 190, h: 450 }
 
 /** The sky matches the visitor's clock until they change it. */
 function skyNow(): Sky {
@@ -95,7 +95,7 @@ export function Desktop({ garden }: { garden: boolean }) {
         openMenu(event.clientX, event.clientY)
       }}
     >
-      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('pong')} />
+      <Meadow garden={garden} sky={sky} caught={caught} onCatch={catchBug} onChip={() => open('layout')} />
       <nav className="icons" aria-label="Desktop">
         {appIds.map((id) => (
           <button key={id} onClick={() => open(id)}>
