@@ -120,6 +120,7 @@ export function Meadow({ garden, sky, caught, onCatch, onChip }: Props) {
     }
 
     resize()
+    view.parentElement!.style.setProperty('--scroll', `${view.scrollTop}px`) // a new visit starts at the surface
     while (flock.current.length < FLYING) refill()
 
     let last = performance.now()

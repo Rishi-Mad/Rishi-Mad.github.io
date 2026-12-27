@@ -7,8 +7,9 @@ const watchHash = (changed: () => void) => {
   return () => removeEventListener('hashchange', changed)
 }
 
-/** The address picks the view, so every view has a link: #quick, #garden, or the meadow for anything else. */
+/** The address picks the view, so every view has a link: #meadow, #garden, #quick, or the calm home page for anything else. */
 export function App() {
   const hash = useSyncExternalStore(watchHash, () => location.hash)
-  return hash === '#quick' ? <Quick /> : <Desktop garden={hash === '#garden'} />
+  if (hash === '#quick') return <Quick />
+  return <Desktop look={hash === '#meadow' ? 'meadow' : hash === '#garden' ? 'garden' : 'home'} />
 }

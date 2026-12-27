@@ -13,8 +13,8 @@ export function BugJar({ caught, hunt }: { caught: string[]; hunt: (bug: string)
   return (
     <div className="jar">
       <p>
-        In 1947, engineers on the Harvard Mark II found a moth in a relay and taped it into the logbook. The butterflies outside
-        are bugs too. Click one to catch it.
+        In 1947, engineers on the Harvard Mark II found a moth in a relay and taped it into the logbook. The butterflies in the
+        meadow and the garden are bugs too. Click one to catch it.
       </p>
       <p>
         <strong>
